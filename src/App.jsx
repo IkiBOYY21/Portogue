@@ -156,7 +156,8 @@ const App = () => {
 
   return (
     <>
-      <canvas ref={canvasRef} id="bg-canvas"></canvas>
+      {/* KANVAS BACKGROUND DIPERBARUI AGAR TIDAK MENGGANGGU SCROLL HP */}
+      <canvas ref={canvasRef} id="bg-canvas" style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: -1, pointerEvents: 'none' }}></canvas>
       
       <nav className="navbar navbar-expand-lg navbar-dark fixed-top glass-nav py-3">
         <div className="container">
@@ -255,14 +256,15 @@ const App = () => {
                 }} 
               />
 
-              {/* Lencana Nama - Diperbarui sesuai permintaan */}
+              {/* Lencana Nama */}
               <div className="position-absolute glass p-2 px-3 rounded-4 floating-card-1 d-flex align-items-center gap-2 shadow-lg" 
                    style={{ 
                      top: '15%', left: '-10%', zIndex: 10, border: '1px solid rgba(255,255,255,0.1)',
                      transform: `translateZ(30px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
                      transition: 'transform 0.1s ease-out'
                    }}>
-                    <span className="text-white fw-bold small">Herdi Rizky G.</span>
+                <img src="/React.png" alt="React" width="25" />
+                <span className="text-white fw-bold small">Herdi Rizky G.</span>
               </div>
 
               {/* Kartu Code Snippet */}
