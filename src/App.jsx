@@ -156,7 +156,7 @@ const App = () => {
 
   return (
     <div className="ios-scroll-fix">
-      <canvas ref={canvasRef} id="bg-canvas" style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: -1, pointerEvents: 'none' }}></canvas>
+      <canvas ref={canvasRef} id="bg-canvas" style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0, pointerEvents: 'none' }}></canvas>
       
       <nav className="navbar navbar-expand-lg navbar-dark fixed-top glass-nav py-3">
         <div className="container">
