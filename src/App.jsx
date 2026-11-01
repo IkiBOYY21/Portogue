@@ -52,7 +52,7 @@ const App = () => {
     { id: 1, img: '/css.jpeg', title: 'Event lomba jurusan', desc: 'Berperan dalam mengorganisir kompetisi tingkat jurusan yang bertujuan untuk mewadahi minat, bakat, serta kreativitas mahasiswa di bidang akademik maupun non-akademik.' },
     { id: 2, img: '/interface.jpeg', title: 'Ospek Jurusan', desc: 'Terlibat aktif dalam kepanitiaan orientasi mahasiswa baru, bertugas untuk mengenalkan budaya akademik, nilai-nilai jurusan, serta membangun karakter adaptif pada mahasiswa baru.' },
     { id: 3, img: '/studibanding.jpeg', title: 'Studi Banding (UGM)', desc: 'Melaksanakan kunjungan komparatif dan diskusi program kerja bersama organisasi kemahasiswaan di Universitas Gadjah Mada (UGM) untuk perluasan wawasan dan peningkatan kualitas keorganisasian.' },
-    { id: 4, img: '/hima.jpeg', title: 'Anggota Divisi Hima ( Internal )', desc: 'Menjadi pengurus aktif Himpunan Mahasiswa divisi Internal, bertanggung jawab dalam menjaga solidaritas pengurus, minat bakat, menampung aspirasi mahasiswa, dan mengelola kegiatan internal jurusan.' }
+    { id: 4, img: '/hima.jpeg', title: 'Anggota Divisi Hima ( Internal )', desc: 'Menjadi pengurus aktif Himpunan Mahasiswa divisi Internal, bertanggung bertanggung jawab dalam menjaga solidaritas pengurus, minat bakat, menampung aspirasi mahasiswa, dan mengelola kegiatan internal jurusan.' }
   ];
 
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -155,8 +155,7 @@ const App = () => {
   }, []);
 
   return (
-    <>
-      {/* KANVAS BACKGROUND DIPERBARUI AGAR TIDAK MENGGANGGU SCROLL HP */}
+    <div className="ios-scroll-fix">
       <canvas ref={canvasRef} id="bg-canvas" style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: -1, pointerEvents: 'none' }}></canvas>
       
       <nav className="navbar navbar-expand-lg navbar-dark fixed-top glass-nav py-3">
@@ -499,7 +498,7 @@ const App = () => {
       <footer className="text-center py-4 opacity-50 mt-5 reveal">
         <p className="mb-0 small letter-spacing-1">&copy; 2026 Herdi Rizky (Mahendra Arqudanta).</p>
       </footer>
-    </>
+    </div>
   );
 };
 
