@@ -21,10 +21,13 @@ const NAV_ITEMS = [
 const AdminDashboard = ({
   data,
   saveError,
+  syncStatus,
+  isSupabaseMode,
+  adminEmail,
   updateSection,
   replaceAllData,
   resetToDefault,
-  onChangePin,
+  onChangeCredential,
   onLogout,
   onBackToSite,
 }) => {
@@ -71,22 +74,41 @@ const AdminDashboard = ({
     e.target.value = '';
   };
 
-  const handlePinSubmit = (e) => {
+  const handlePinSubmit = async (e) => {
     e.preventDefault();
-    if (newPin.length < 4) {
-      setPinMsg('PIN minimal 4 karakter.');
+    const minLen = isSupabaseMode ? 6 : 4;
+    if (newPin.length < minLen) {
+      setPinMsg(`${isSupabaseMode ? 'Password' : 'PIN'} minimal ${minLen} karakter.`);
       return;
     }
     if (newPin !== confirmPin) {
-      setPinMsg('Konfirmasi PIN tidak cocok.');
+      setPinMsg(`Konfirmasi ${isSupabaseMode ? 'password' : 'PIN'} tidak cocok.`);
       return;
     }
-    onChangePin(newPin);
+    const res = await onChangeCredential(newPin);
+    if (!res.ok) {
+      setPinMsg(res.error || 'Gagal memperbarui kredensial.');
+      return;
+    }
     setNewPin('');
     setConfirmPin('');
     setPinMsg('');
-    notify('PIN admin berhasil diperbarui.');
+    notify(`${isSupabaseMode ? 'Password' : 'PIN'} admin berhasil diperbarui.`);
   };
+
+  const getSyncBadge = () => {
+    if (!isSupabaseMode) {
+      return { text: 'Mode Lokal (localStorage)', bg: 'rgba(255, 255, 255, 0.08)', color: '#cbd5e1' };
+    }
+    if (syncStatus === 'saving') {
+      return { text: 'Menyimpan ke Supabase...', bg: 'rgba(255, 193, 7, 0.2)', color: '#ffd54f' };
+    }
+    if (syncStatus === 'error') {
+      return { text: 'Gagal Sinkronisasi', bg: 'rgba(220, 53, 69, 0.25)', color: '#f87171' };
+    }
+    return { text: 'Supabase Terhubung', bg: 'rgba(34, 197, 94, 0.2)', color: '#4ade80' };
+  };
+  const syncBadge = getSyncBadge();
 
   const totalSkills =
     (data.skills.languages?.length || 0) +
@@ -99,13 +121,16 @@ const AdminDashboard = ({
       {/* Top Bar */}
       <header className="glass-nav sticky-top py-3 px-3 px-lg-4">
         <div className="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-2">
-          <div className="d-flex align-items-center gap-3">
+          <div className="d-flex align-items-center gap-2 flex-wrap">
             <span className="fw-bold fs-4 text-white">
               {data.brand.name}
               <span style={{ color: '#FF5722' }}>{data.brand.accentDot}</span>
             </span>
             <span className="badge rounded-pill px-3 py-2" style={{ background: 'rgba(255,87,34,0.2)', color: '#FF8A65' }}>
               Admin Dashboard
+            </span>
+            <span className="badge rounded-pill px-3 py-2" style={{ background: syncBadge.bg, color: syncBadge.color }}>
+              {syncBadge.text}
             </span>
           </div>
 
@@ -322,14 +347,18 @@ const AdminDashboard = ({
               <div className="row g-4">
                 <div className="col-12 col-lg-6">
                   <form onSubmit={handlePinSubmit} className="glass p-4 rounded-4 h-100">
-                    <h2 className="h5 fw-bold text-white mb-2">Ubah PIN Admin</h2>
+                    <h2 className="h5 fw-bold text-white mb-2">
+                      {isSupabaseMode ? 'Ubah Password Admin' : 'Ubah PIN Admin'}
+                    </h2>
                     <p className="opacity-75 small mb-3">
-                      Amankan akses dashboard dengan PIN pribadi Anda.
+                      {isSupabaseMode
+                        ? `Masuk sebagai ${adminEmail || 'Admin Supabase'}. Perbarui password akun Anda di sini.`
+                        : 'Amankan akses dashboard dengan PIN pribadi Anda.'}
                     </p>
 
                     <div className="mb-3">
                       <label htmlFor="new-pin" className="form-label fw-semibold small text-light">
-                        PIN Baru
+                        {isSupabaseMode ? 'Password Baru' : 'PIN Baru'}
                       </label>
                       <input
                         id="new-pin"
@@ -341,13 +370,13 @@ const AdminDashboard = ({
                           setPinMsg('');
                         }}
                         autoComplete="new-password"
-                        minLength={4}
+                        minLength={isSupabaseMode ? 6 : 4}
                         required
                       />
                     </div>
                     <div className="mb-3">
                       <label htmlFor="confirm-pin" className="form-label fw-semibold small text-light">
-                        Konfirmasi PIN Baru
+                        {isSupabaseMode ? 'Konfirmasi Password Baru' : 'Konfirmasi PIN Baru'}
                       </label>
                       <input
                         id="confirm-pin"
@@ -359,7 +388,7 @@ const AdminDashboard = ({
                           setPinMsg('');
                         }}
                         autoComplete="new-password"
-                        minLength={4}
+                        minLength={isSupabaseMode ? 6 : 4}
                         required
                       />
                     </div>
@@ -369,7 +398,7 @@ const AdminDashboard = ({
                       </div>
                     )}
                     <button type="submit" className="btn btn-primary-glow px-4 py-2 rounded-3 fw-bold">
-                      Simpan PIN Baru
+                      {isSupabaseMode ? 'Simpan Password Baru' : 'Simpan PIN Baru'}
                     </button>
                   </form>
                 </div>

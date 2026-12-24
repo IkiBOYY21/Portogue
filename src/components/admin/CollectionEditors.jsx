@@ -199,7 +199,7 @@ export const ProjectsEditor = ({ projects, updateSection, notify }) => {
 
             <div className="mb-4">
               <label htmlFor="proj-link" className="form-label fw-semibold small text-light">
-                Tautan Demo / Repo (Opsional)
+                Tautan Repository GitHub / Demo
               </label>
               <input
                 id="proj-link"
@@ -207,7 +207,7 @@ export const ProjectsEditor = ({ projects, updateSection, notify }) => {
                 className="form-control admin-input"
                 value={form.link || ''}
                 onChange={(e) => setForm({ ...form, link: e.target.value })}
-                placeholder="https://github.com/..."
+                placeholder="https://github.com/IkiBOYY21/nama-repo"
               />
             </div>
 
@@ -383,7 +383,7 @@ export const CertificatesEditor = ({ certificates, updateSection, notify }) => {
 
             <div className="mb-4">
               <label htmlFor="cert-url" className="form-label fw-semibold small text-light">
-                URL File / Link Kredensial (PDF / Web)
+                URL Kredensial / File PDF (Opsional)
               </label>
               <input
                 id="cert-url"
@@ -391,8 +391,11 @@ export const CertificatesEditor = ({ certificates, updateSection, notify }) => {
                 className="form-control admin-input"
                 value={form.fileUrl}
                 onChange={(e) => setForm({ ...form, fileUrl: e.target.value })}
-                placeholder="/FILE-SERTIFIKAT.pdf atau https://..."
+                placeholder="https://dicoding.com/certificates/... atau /file.pdf"
               />
+              <div className="form-text text-light opacity-50 small mt-1">
+                Jika dikosongkan, klik sertifikat akan menampilkan pratinjau gambar sertifikat.
+              </div>
             </div>
 
             <div className="d-flex gap-2">

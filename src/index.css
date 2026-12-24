@@ -719,3 +719,184 @@ section, nav, footer {
     overflow: hidden !important;
   }
 }
+
+/* --- ADMIN DASHBOARD STYLES --- */
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.admin-shell .admin-input,
+.admin-shell .form-select.admin-input {
+  background-color: rgba(15, 18, 24, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  min-height: 48px;
+  font-size: max(1rem, 1em);
+  border-radius: 0.75rem;
+}
+
+.admin-shell textarea.admin-input {
+  min-height: 100px;
+}
+
+.admin-shell .admin-input:focus {
+  background-color: rgba(20, 24, 32, 0.95);
+  border-color: #FF5722;
+  color: #ffffff;
+  box-shadow: 0 0 0 0.2rem rgba(255, 87, 34, 0.25);
+}
+
+.admin-shell .admin-input::placeholder {
+  color: rgba(248, 250, 252, 0.45);
+}
+
+.admin-shell .admin-input option {
+  background-color: #12151c;
+  color: #f8fafc;
+}
+
+.admin-shell :focus-visible {
+  outline: 2px solid #FF8A65;
+  outline-offset: 2px;
+}
+
+.admin-list-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.admin-list-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 87, 34, 0.35);
+}
+
+.admin-preview-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-dialog {
+  max-width: 440px;
+  width: calc(100% - 2rem);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(16, 19, 26, 0.95);
+  color: #f8fafc;
+  margin: auto;
+}
+
+dialog.admin-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.admin-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.admin-toast {
+  border-left: 4px solid #FF5722;
+}
+
+/* --- INTERACTIVE PORTFOLIO ENHANCEMENTS --- */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #FF5722, #FF8A65);
+  transform-origin: left center;
+  z-index: 2000;
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(255, 87, 34, 0.7);
+}
+
+.navbar-nav .nav-link.active-nav {
+  color: #FF8A65 !important;
+  opacity: 1 !important;
+  font-weight: 600;
+}
+
+.interactive-code-card {
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.interactive-code-card:hover {
+  border-color: rgba(255, 87, 34, 0.55) !important;
+  box-shadow: 0 16px 35px rgba(255, 87, 34, 0.22) !important;
+}
+
+.skill-pill {
+  cursor: pointer;
+  user-select: none;
+}
+
+.skill-pill.is-selected {
+  background: rgba(255, 87, 34, 0.24);
+  border-color: #FF5722;
+  box-shadow: 0 12px 30px rgba(255, 87, 34, 0.35);
+  transform: translateY(-3px);
+}
+
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--mx, -999px) var(--my, -999px),
+    rgba(255, 138, 101, 0.14),
+    transparent 65%
+  );
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.2s ease;
+}
+
+.slider-dots {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 11, 14, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.slider-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.3);
+  transition: width 0.25s ease, background-color 0.25s ease;
+  cursor: pointer;
+}
+
+.slider-dot.active {
+  width: 22px;
+  background: #FF5722;
+}

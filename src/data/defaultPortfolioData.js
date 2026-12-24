@@ -98,7 +98,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
       layout: 'large',
       img: '/numanke.png',
       desc: 'Perancangan antarmuka (UI/UX) website untuk bisnis kuliner Numanke. Desain ini menonjolkan visual produk unggulan seperti Ayam Brongot dengan tata letak responsif dan navigasi yang intuitif untuk mempermudah pengalaman pemesanan pelanggan.',
-      link: '',
+      link: 'https://github.com/IkiBOYY21/Numanke-Web',
     },
     {
       id: 'proj-2',
@@ -108,7 +108,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
       layout: 'normal',
       img: '/proyek2.png',
       desc: 'Platform pemesanan lapangan futsal dengan integrasi backend PHP dan sistem database relasional MySQL.',
-      link: '',
+      link: 'https://github.com/IkiBOYY21/Green-Mini-Soccer',
     },
     {
       id: 'proj-3',
@@ -118,7 +118,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
       layout: 'normal',
       img: '/proyek3.png',
       desc: 'Sistem cerdas berbasis machine learning yang dirancang khusus sebagai solusi bagi UMKM. Sistem ini bertujuan untuk membantu pelaku usaha dalam menganalisis data, memprediksi tren performa, dan mengoptimalkan keuntungan (laba) bisnis.',
-      link: '',
+      link: 'https://github.com/IkiBOYY21/Laba-Pintar',
     },
     {
       id: 'proj-4',
@@ -128,7 +128,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
       layout: 'wide',
       img: '/proyek4.png',
       desc: 'Pengembangan antarmuka frontend interaktif yang mensimulasikan sistem draft pick (pemilihan dan pelarangan hero) dari game Mobile Legends. Berfokus pada logika interaktivitas dan replikasi tata letak visual yang dinamis antar dua tim.',
-      link: '',
+      link: 'https://github.com/IkiBOYY21/Projek-Draftpick-Mobile-Legend-for-CSS-2025',
     },
   ],
   certificates: [
@@ -137,21 +137,21 @@ export const DEFAULT_PORTFOLIO_DATA = {
       title: 'MVP Panitia Perkap',
       issuer: 'Himpunan Program CSS 2025',
       img: '/mvpcss.png',
-      fileUrl: '/FILE-SERTIFIKAT-CTF.pdf',
+      fileUrl: '',
     },
     {
       id: 'cert-2',
       title: 'Mulai Pemrograman Dengan C',
       issuer: 'Dicoding 2024',
       img: '/dicoding.png',
-      fileUrl: '/FILE-SERTIFIKAT-GEMASTIK.pdf',
+      fileUrl: '',
     },
     {
       id: 'cert-3',
       title: 'Cyberecurity Essentials',
       issuer: 'Cisco Networking Academy 2026',
       img: '/netacad.png',
-      fileUrl: '/FILE-SERTIFIKAT-WEB.pdf',
+      fileUrl: '',
     },
   ],
   organization: {
