@@ -669,3 +669,212 @@ export const OrganizationEditor = ({ organization, updateSection, notify }) => {
     </div>
   );
 };
+
+const EMPTY_EXPERIENCE = {
+  organization: '',
+  role: '',
+  period: '',
+  logo: '',
+  desc: '',
+};
+
+export const ExperiencesEditor = ({ experiences, updateSection, notify }) => {
+  const [editingId, setEditingId] = useState(null);
+  const [form, setForm] = useState(EMPTY_EXPERIENCE);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+
+  const resetForm = () => {
+    setEditingId(null);
+    setForm(EMPTY_EXPERIENCE);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!form.organization.trim()) return;
+
+    if (editingId) {
+      updateSection('experiences', (prev) =>
+        prev.map((item) => (item.id === editingId ? { ...item, ...form } : item))
+      );
+      notify(`Pengalaman di "${form.organization}" berhasil diperbarui.`);
+    } else {
+      updateSection('experiences', (prev) => [
+        ...prev,
+        { id: `exp-${Date.now()}`, ...form },
+      ]);
+      notify(`Pengalaman di "${form.organization}" berhasil ditambahkan.`);
+    }
+    resetForm();
+  };
+
+  const confirmDelete = () => {
+    if (!deleteTarget) return;
+    updateSection('experiences', (prev) =>
+      prev.filter((item) => item.id !== deleteTarget.id)
+    );
+    if (editingId === deleteTarget.id) resetForm();
+    notify(`Pengalaman di "${deleteTarget.organization}" dihapus.`);
+    setDeleteTarget(null);
+  };
+
+  return (
+    <div>
+      <div className="mb-4">
+        <h2 className="h4 fw-bold text-white mb-1">Kelola Pengalaman Kerja &amp; Brand</h2>
+        <p className="opacity-75 small mb-0">
+          Tambahkan riwayat kerja, magang, atau kolaborasi beserta logo instansi/brand (misal: Numanke, Sawjana Kopi).
+        </p>
+      </div>
+
+      <div className="row g-4">
+        <div className="col-12 col-lg-5">
+          <form onSubmit={handleSubmit} className="glass p-4 rounded-4">
+            <h3 className="h6 fw-bold text-white mb-3">
+              {editingId ? 'Edit Pengalaman' : 'Tambah Pengalaman Baru'}
+            </h3>
+
+            <div className="mb-3">
+              <label htmlFor="exp-org" className="form-label fw-semibold small text-light">
+                Nama Perusahaan / Brand / Instansi <span aria-hidden="true">*</span>
+              </label>
+              <input
+                id="exp-org"
+                type="text"
+                className="form-control admin-input"
+                value={form.organization}
+                onChange={(e) => setForm({ ...form, organization: e.target.value })}
+                placeholder="Contoh: Numanke, Sawjana Kopi"
+                required
+              />
+            </div>
+
+            <div className="row g-3 mb-3">
+              <div className="col-12 col-sm-7">
+                <label htmlFor="exp-role" className="form-label fw-semibold small text-light">
+                  Jabatan / Peran <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="exp-role"
+                  type="text"
+                  className="form-control admin-input"
+                  value={form.role}
+                  onChange={(e) => setForm({ ...form, role: e.target.value })}
+                  placeholder="Contoh: UI/UX Designer"
+                  required
+                />
+              </div>
+              <div className="col-12 col-sm-5">
+                <label htmlFor="exp-period" className="form-label fw-semibold small text-light">
+                  Periode <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="exp-period"
+                  type="text"
+                  className="form-control admin-input"
+                  value={form.period}
+                  onChange={(e) => setForm({ ...form, period: e.target.value })}
+                  placeholder="2023 - 2024"
+                  required
+                />
+              </div>
+            </div>
+
+            <ImageInputField
+              label="Logo Perusahaan / Brand"
+              value={form.logo}
+              onChange={(val) => setForm({ ...form, logo: val })}
+              hint="Contoh: /logos/numanke.png, URL gambar, atau upload logo langsung."
+            />
+
+            <div className="mb-4">
+              <label htmlFor="exp-desc" className="form-label fw-semibold small text-light">
+                Deskripsi Tugas &amp; Pencapaian <span aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="exp-desc"
+                rows={4}
+                className="form-control admin-input"
+                value={form.desc}
+                onChange={(e) => setForm({ ...form, desc: e.target.value })}
+                placeholder="Jelaskan tanggung jawab atau kontribusi Anda..."
+                required
+              />
+            </div>
+
+            <div className="d-flex gap-2">
+              <button type="submit" className="btn btn-primary-glow flex-grow-1 py-2 rounded-3 fw-bold">
+                {editingId ? 'Simpan Perubahan' : 'Tambah Pengalaman'}
+              </button>
+              {editingId && (
+                <button type="button" className="btn btn-outline-glow px-3 py-2 rounded-3" onClick={resetForm}>
+                  Batal
+                </button>
+              )}
+            </div>
+          </form>
+        </div>
+
+        <div className="col-12 col-lg-7">
+          <div className="glass p-4 rounded-4">
+            <h3 className="h6 fw-bold text-white mb-3">Daftar Pengalaman ({experiences.length})</h3>
+            {experiences.length === 0 ? (
+              <p className="opacity-50 small mb-0 py-4 text-center">Belum ada pengalaman kerja.</p>
+            ) : (
+              <div className="d-flex flex-column gap-3">
+                {experiences.map((exp, idx) => (
+                  <div
+                    key={exp.id}
+                    className="admin-list-item d-flex align-items-center justify-content-between gap-3 p-3 rounded-3"
+                  >
+                    <div className="d-flex align-items-center gap-3 min-w-0">
+                      <div
+                        className="rounded-3 flex-shrink-0 d-flex align-items-center justify-content-center p-1"
+                        style={{ width: '56px', height: '56px', backgroundColor: '#ffffff' }}
+                      >
+                        <img
+                          src={exp.logo || '/React.png'}
+                          alt=""
+                          className="w-100 h-100 object-fit-contain"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="d-flex align-items-center gap-2 flex-wrap">
+                          <span className="fw-bold text-white text-truncate">{exp.organization}</span>
+                          <span className="badge small" style={{ background: 'rgba(255,87,34,0.2)', color: '#FF8A65' }}>
+                            {exp.period}
+                          </span>
+                        </div>
+                        <div className="small text-light opacity-75 text-truncate">{exp.role}</div>
+                      </div>
+                    </div>
+
+                    <ItemActionButtons
+                      itemTitle={exp.organization}
+                      index={idx}
+                      total={experiences.length}
+                      onMove={(i, dir) => updateSection('experiences', (prev) => reorderList(prev, i, dir))}
+                      onEdit={() => {
+                        setEditingId(exp.id);
+                        setForm({ ...EMPTY_EXPERIENCE, ...exp });
+                      }}
+                      onDelete={() => setDeleteTarget(exp)}
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title="Hapus Pengalaman?"
+        message={`Pengalaman di "${deleteTarget?.organization || ''}" akan dihapus dari portofolio Anda.`}
+        confirmLabel="Ya, Hapus"
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
+    </div>
+  );
+};

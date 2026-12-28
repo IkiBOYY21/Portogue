@@ -154,6 +154,40 @@ export const DEFAULT_PORTFOLIO_DATA = {
       fileUrl: '',
     },
   ],
+  experiences: [
+    {
+      id: 'exp-1',
+      organization: 'Numanke - Spesial Ayam Brongot',
+      role: 'Social Media Manager',
+      period: 'Des 2025 - Sekarang',
+      logo: '/logos/numanke.png',
+      desc: 'Merancang strategi konten media sosial secara menyeluruh serta mengarahkan produksi desain grafis dan kampanye video marketing untuk meningkatkan keterlibatan pelanggan dan memperkuat identitas brand Numanke di platform digital.',
+    },
+    {
+      id: 'exp-2',
+      organization: 'Numanke - Spesial Ayam Brongot',
+      role: 'Web Engineer',
+      period: 'Mar 2025 - Sekarang',
+      logo: '/logos/numanke.png',
+      desc: 'Mengembangkan desain antarmuka website (UI/UX) yang responsif untuk mengoptimalkan visual produk dan alur pemesanan pelanggan, serta melakukan Root Cause Analysis (RCA) dan pemetaan proses bisnis demi efisiensi operasional digital.',
+    },
+    {
+      id: 'exp-3',
+      organization: 'Sawjana Kopi',
+      role: 'Social Media Specialist',
+      period: 'Jun 2026 - Agu 2026',
+      logo: '/logos/sawjana.png',
+      desc: 'Merancang kampanye media sosial yang menonjolkan kualitas racikan kopi dan standar layanan untuk menarik komunitas lokal serta meningkatkan visibilitas digital Sawjana Kopi melalui konten interaktif.',
+    },
+    {
+      id: 'exp-4',
+      organization: 'Sawjana Kopi',
+      role: 'Barista',
+      period: 'Jul 2026 - Agu 2026',
+      logo: '/logos/sawjana.png',
+      desc: 'Menyajikan berbagai minuman signature dan racikan kopi berkualitas dengan fokus pada kepuasan pelanggan, sekaligus menjaga standar kebersihan dan efisiensi operasional bar di lingkungan kerja yang dinamis.',
+    },
+  ],
   organization: {
     badge: 'BP2M Unnes',
     slides: [

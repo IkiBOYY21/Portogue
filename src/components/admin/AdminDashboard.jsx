@@ -5,6 +5,7 @@ import {
   ProjectsEditor,
   CertificatesEditor,
   OrganizationEditor,
+  ExperiencesEditor,
 } from './CollectionEditors';
 import ConfirmDialog from './ConfirmDialog';
 
@@ -13,6 +14,7 @@ const NAV_ITEMS = [
   { id: 'profile', label: 'Profil & Kontak', icon: 'fas fa-user-edit' },
   { id: 'skills', label: 'Keahlian', icon: 'fas fa-code' },
   { id: 'projects', label: 'Proyek', icon: 'fas fa-folder-open' },
+  { id: 'experiences', label: 'Pengalaman Kerja', icon: 'fas fa-briefcase' },
   { id: 'certificates', label: 'Sertifikat', icon: 'fas fa-award' },
   { id: 'organization', label: 'Organisasi', icon: 'fas fa-users' },
   { id: 'settings', label: 'Pengaturan', icon: 'fas fa-cog' },
@@ -325,6 +327,14 @@ const AdminDashboard = ({
 
             {activeTab === 'projects' && (
               <ProjectsEditor projects={data.projects} updateSection={updateSection} notify={notify} />
+            )}
+
+            {activeTab === 'experiences' && (
+              <ExperiencesEditor
+                experiences={data.experiences || []}
+                updateSection={updateSection}
+                notify={notify}
+              />
             )}
 
             {activeTab === 'certificates' && (

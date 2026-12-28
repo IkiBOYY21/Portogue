@@ -34,6 +34,15 @@ function mergeWithDefaults(parsed) {
       }))
     : DEFAULT_PORTFOLIO_DATA.certificates;
 
+  const hasPlaceholderExperiences =
+    Array.isArray(parsed.experiences) &&
+    parsed.experiences.some((e) => typeof e.role === 'string' && e.role.includes('(Lengkapi dari CV)'));
+
+  const mergedExperiences =
+    Array.isArray(parsed.experiences) && !hasPlaceholderExperiences
+      ? parsed.experiences
+      : DEFAULT_PORTFOLIO_DATA.experiences;
+
   return {
     brand: { ...DEFAULT_PORTFOLIO_DATA.brand, ...(parsed.brand || {}) },
     hero: { ...DEFAULT_PORTFOLIO_DATA.hero, ...(parsed.hero || {}) },
@@ -53,6 +62,7 @@ function mergeWithDefaults(parsed) {
     },
     projects: mergedProjects,
     certificates: mergedCertificates,
+    experiences: mergedExperiences,
     organization: {
       badge: parsed.organization?.badge ?? DEFAULT_PORTFOLIO_DATA.organization.badge,
       slides: Array.isArray(parsed.organization?.slides)

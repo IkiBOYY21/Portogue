@@ -690,6 +690,51 @@ const App = () => {
           </section>
 
           <section id="experience" className="container py-5 my-5">
+            {(data.experiences || []).length > 0 && (
+              <div className="mb-5 pb-3">
+                <p className="text-center mb-2 reveal section-subtitle">PENGALAMAN KERJA &amp; KOLABORASI</p>
+                <h2 className="display-6 fw-bold mb-5 text-center reveal">
+                  Pernah Berkontribusi di <span style={{ color: '#FF5722' }}>Instansi &amp; Brand</span>
+                </h2>
+
+                <div className="row g-4 justify-content-center">
+                  {(data.experiences || []).map((exp, idx) => (
+                    <div key={exp.id} className={`col-12 col-lg-6 reveal delay-${((idx % 2) + 1) * 100}`}>
+                      <div
+                        className="experience-logo-card spotlight-card p-4 rounded-4 h-100 d-flex flex-column flex-sm-row align-items-start gap-4"
+                        onMouseMove={handleCardSpotlight}
+                        onMouseLeave={handleCardSpotlightLeave}
+                      >
+                        <div className="experience-logo-frame">
+                          <img
+                            src={exp.logo || '/React.png'}
+                            alt={`Logo ${exp.organization}`}
+                          />
+                        </div>
+                        <div className="flex-grow-1">
+                          <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                            <h4 className="fw-bold text-white mb-0">{exp.organization}</h4>
+                            {exp.period && (
+                              <span
+                                className="badge rounded-pill px-3 py-2 small"
+                                style={{ background: 'rgba(255, 87, 34, 0.18)', color: '#FF8A65' }}
+                              >
+                                {exp.period}
+                              </span>
+                            )}
+                          </div>
+                          <div className="fw-semibold small mb-2" style={{ color: '#FF8A65' }}>
+                            {exp.role}
+                          </div>
+                          <p className="opacity-75 small mb-0 lh-lg">{exp.desc}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="row justify-content-between g-5 align-items-start">
               <div className="col-12 col-lg-4 z-1 reveal-left">
                 <h4 className="fw-bold mb-4 text-center text-lg-start" style={{ color: '#FF5722' }}>
