@@ -24,6 +24,7 @@ function mergeWithDefaults(parsed) {
     ? parsed.projects.map((p) => ({
         ...p,
         link: p.link || DEFAULT_PROJECT_LINKS[p.id] || '',
+        demoUrl: p.demoUrl || '',
       }))
     : DEFAULT_PORTFOLIO_DATA.projects;
 

@@ -59,6 +59,7 @@ const EMPTY_PROJECT = {
   img: '',
   desc: '',
   link: '',
+  demoUrl: '',
 };
 
 export const ProjectsEditor = ({ projects, updateSection, notify }) => {
@@ -197,9 +198,9 @@ export const ProjectsEditor = ({ projects, updateSection, notify }) => {
               />
             </div>
 
-            <div className="mb-4">
+            <div className="mb-3">
               <label htmlFor="proj-link" className="form-label fw-semibold small text-light">
-                Tautan Repository GitHub / Demo
+                Tautan Repository GitHub (Opsional)
               </label>
               <input
                 id="proj-link"
@@ -209,6 +210,23 @@ export const ProjectsEditor = ({ projects, updateSection, notify }) => {
                 onChange={(e) => setForm({ ...form, link: e.target.value })}
                 placeholder="https://github.com/IkiBOYY21/nama-repo"
               />
+            </div>
+
+            <div className="mb-4">
+              <label htmlFor="proj-demo-url" className="form-label fw-semibold small text-light">
+                Tautan Website / Deploy (Opsional)
+              </label>
+              <input
+                id="proj-demo-url"
+                type="url"
+                className="form-control admin-input"
+                value={form.demoUrl || ''}
+                onChange={(e) => setForm({ ...form, demoUrl: e.target.value })}
+                placeholder="https://nama-proyek.netlify.app"
+              />
+              <div className="form-text text-light opacity-50 small mt-1">
+                Jika diisi, tombol &quot;Kunjungi Website&quot; akan muncul di samping tombol Repository.
+              </div>
             </div>
 
             <div className="d-flex gap-2">

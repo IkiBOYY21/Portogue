@@ -432,8 +432,7 @@ const App = () => {
 
               {/* BAGIAN FOTO INTERAKTIF 3D TILT */}
               <div
-                className="col-12 col-lg-4 position-relative z-1 mb-5 mb-lg-0 d-flex justify-content-center align-items-center"
-                style={{ minHeight: '450px' }}
+                className="col-12 col-lg-4 position-relative z-1 mb-5 mb-lg-0 d-flex justify-content-center align-items-center hero-photo-col"
               >
                 <div
                   className="glow-circle position-absolute pulse-glow"
@@ -671,16 +670,31 @@ const App = () => {
                         <h4 className="fw-bold mb-2">{proj.title}</h4>
                       )}
                       <p className={`opacity-75 mb-0 ${proj.layout === 'large' ? 'lh-lg' : ''}`}>{proj.desc}</p>
-                      {proj.link && (
-                        <a
-                          href={proj.link}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="btn btn-outline-glow btn-sm rounded-pill px-3 py-2 mt-3 d-inline-flex align-items-center gap-2"
-                        >
-                          <i className={isGithub ? 'fab fa-github' : 'fas fa-external-link-alt'} aria-hidden="true"></i>
-                          <span>{isGithub ? 'Lihat Repository' : 'Lihat Proyek'}</span>
-                        </a>
+                      {(proj.link || proj.demoUrl) && (
+                        <div className="d-flex flex-wrap gap-2 mt-3">
+                          {proj.link && (
+                            <a
+                              href={proj.link}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="btn btn-outline-glow btn-sm rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2"
+                            >
+                              <i className={isGithub ? 'fab fa-github' : 'fas fa-code'} aria-hidden="true"></i>
+                              <span>{isGithub ? 'Lihat Repository' : 'Lihat Proyek'}</span>
+                            </a>
+                          )}
+                          {proj.demoUrl && (
+                            <a
+                              href={proj.demoUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="btn btn-primary-glow btn-sm rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2"
+                            >
+                              <i className="fas fa-globe" aria-hidden="true"></i>
+                              <span>Kunjungi Website</span>
+                            </a>
+                          )}
+                        </div>
                       )}
                     </div>
                   </div>
@@ -735,12 +749,14 @@ const App = () => {
               </div>
             )}
 
-            <div className="row justify-content-between g-5 align-items-start">
-              <div className="col-12 col-lg-4 z-1 reveal-left">
-                <h4 className="fw-bold mb-4 text-center text-lg-start" style={{ color: '#FF5722' }}>
-                  <i className="fas fa-award me-3"></i> Sertifikat
-                </h4>
-                <div className="d-flex flex-column gap-4">
+            <div className="row g-4 g-lg-5 align-items-start">
+              <div className="col-12 col-lg-5 z-1 reveal-left">
+                <div className="d-flex justify-content-center justify-content-lg-start align-items-center mb-4 exp-col-header">
+                  <h4 className="fw-bold mb-0" style={{ color: '#FF5722' }}>
+                    <i className="fas fa-award me-3"></i> Sertifikat
+                  </h4>
+                </div>
+                <div className="d-flex flex-column gap-3 gap-lg-4">
                   {data.certificates.map((cert) => (
                     <button
                       key={cert.id}
@@ -749,18 +765,18 @@ const App = () => {
                       className="cert-card p-3 rounded-4 border-start border-4 text-start w-100"
                     >
                       <img src={cert.img || '/dicoding.png'} alt={cert.title} className="cert-thumb" />
-                      <div className="flex-grow-1">
-                        <h6 className="fw-bold mb-1 text-white">{cert.title}</h6>
-                        <p className="opacity-75 small mb-0 text-light">{cert.issuer}</p>
+                      <div className="flex-grow-1 min-w-0">
+                        <h6 className="fw-bold mb-1 text-white text-truncate">{cert.title}</h6>
+                        <p className="opacity-75 small mb-0 text-light text-truncate">{cert.issuer}</p>
                       </div>
-                      <i className="fas fa-eye opacity-50 ms-2" aria-hidden="true"></i>
+                      <i className="fas fa-eye opacity-50 ms-2 flex-shrink-0" aria-hidden="true"></i>
                     </button>
                   ))}
                 </div>
               </div>
 
-              <div className="col-12 col-lg-7 mt-5 mt-lg-0 z-1 reveal-right delay-200">
-                <div className="d-flex justify-content-between align-items-end mb-4">
+              <div className="col-12 col-lg-7 z-1 reveal-right delay-200">
+                <div className="d-flex justify-content-between align-items-center mb-4 exp-col-header">
                   <h4 className="fw-bold mb-0" style={{ color: '#FF5722' }}>
                     <i className="fas fa-users me-3"></i> Organisasi
                   </h4>
@@ -815,7 +831,7 @@ const App = () => {
           </section>
 
           <section id="contact" className="container py-5 my-5 reveal">
-            <div className="glass p-5 mx-auto rounded-5 border-0 shadow-lg col-lg-10 text-center">
+            <div className="glass p-4 p-md-5 mx-auto rounded-5 border-0 shadow-lg col-lg-10 text-center">
               <h2 className="display-6 fw-bold mb-4">{data.contact.heading}</h2>
               <p className="opacity-75 mb-5 mx-auto fs-5 lh-lg" style={{ maxWidth: '700px' }}>
                 {data.contact.description}

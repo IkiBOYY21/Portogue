@@ -99,6 +99,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
       img: '/numanke.png',
       desc: 'Perancangan antarmuka (UI/UX) website untuk bisnis kuliner Numanke. Desain ini menonjolkan visual produk unggulan seperti Ayam Brongot dengan tata letak responsif dan navigasi yang intuitif untuk mempermudah pengalaman pemesanan pelanggan.',
       link: 'https://github.com/IkiBOYY21/Numanke-Web',
+      demoUrl: '',
     },
     {
       id: 'proj-2',
@@ -109,6 +110,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
       img: '/proyek2.png',
       desc: 'Platform pemesanan lapangan futsal dengan integrasi backend PHP dan sistem database relasional MySQL.',
       link: 'https://github.com/IkiBOYY21/Green-Mini-Soccer',
+      demoUrl: '',
     },
     {
       id: 'proj-3',
@@ -119,6 +121,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
       img: '/proyek3.png',
       desc: 'Sistem cerdas berbasis machine learning yang dirancang khusus sebagai solusi bagi UMKM. Sistem ini bertujuan untuk membantu pelaku usaha dalam menganalisis data, memprediksi tren performa, dan mengoptimalkan keuntungan (laba) bisnis.',
       link: 'https://github.com/IkiBOYY21/Laba-Pintar',
+      demoUrl: '',
     },
     {
       id: 'proj-4',
@@ -129,6 +132,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
       img: '/proyek4.png',
       desc: 'Pengembangan antarmuka frontend interaktif yang mensimulasikan sistem draft pick (pemilihan dan pelarangan hero) dari game Mobile Legends. Berfokus pada logika interaktivitas dan replikasi tata letak visual yang dinamis antar dua tim.',
       link: 'https://github.com/IkiBOYY21/Projek-Draftpick-Mobile-Legend-for-CSS-2025',
+      demoUrl: '',
     },
   ],
   certificates: [
